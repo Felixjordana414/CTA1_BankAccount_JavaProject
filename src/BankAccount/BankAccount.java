@@ -1,4 +1,4 @@
-package BankAccount;
+package bankaccount;
 
 
 public class BankAccount{
@@ -44,35 +44,35 @@ public class BankAccount{
 	}
 	
 	//First name setter/getter methods
-	protected void setFirstName(String enteredFirstName) {
+	public void setFirstName(String enteredFirstName) {
 		
 		this.firstName = enteredFirstName;
 	}
 	
-	protected String getFirstName() {
+	public String getFirstName() {
 		
 		return firstName;
 	}
 	
 	//Last name setter/getter methods
-	protected void setLastName(String enteredLastName) {
+	public void setLastName(String enteredLastName) {
 		
 		this.lastName = enteredLastName;
 	}
 	
 	
-	protected String getLastName() {
+	public String getLastName() {
 		
 		return lastName;
 	}
 	
 	//Account Id setter/getter methods
-	protected void setAccountId(int enteredAccountId) {
+	public void setAccountId(int enteredAccountId) {
 		
 		this.accountId = enteredAccountId;
 	}
 	
-	protected int getAccountId() {
+	public int getAccountId() {
 		
 		return accountId;
 	}
@@ -81,6 +81,15 @@ public class BankAccount{
 	public double getBalance() {
 		
 		return balance;
+	}
+
+	//Currency formatter to account for negative balance readouts
+	protected String formatCurrency(double amount) {
+		if (amount < 0) {
+			return String.format("-$%.2f", Math.abs(amount));
+		}
+		
+		return String.format("$%.2f", amount);
 	}
 	
 	//Account summary method
@@ -95,5 +104,6 @@ public class BankAccount{
 		
 		System.out.printf("Current Balance: $%.2f%n", getBalance());		
 	}
+	
 	
 }

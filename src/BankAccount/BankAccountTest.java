@@ -1,4 +1,4 @@
-package BankAccount;
+package bankaccount;
 
 import java.util.Scanner;
 
@@ -14,7 +14,7 @@ public class BankAccountTest {
         // Collect account information
         System.out.println("Welcome to the Bank Account System!");
 
-        System.out.print("Please enter the account holders First Name: ");
+        System.out.print("Please enter the account holder's First Name: ");
         checking.setFirstName(scnr.nextLine());
 
         System.out.print("Next, enter their Last Name: ");
@@ -23,10 +23,20 @@ public class BankAccountTest {
         System.out.print("Please enter the new Account ID: ");
         checking.setAccountId(scnr.nextInt());
 
-        System.out.print("And what will be their starting balance?: $");
-        double initialBalance = scnr.nextDouble();
+        double initialBalance;
+        while (true) {
+        	System.out.print("And what will be their starting balance?: $");
+        	initialBalance = scnr.nextDouble();
+        	
+        	try {
+        		checking.deposit(initialBalance);
+        		break;
+        	} catch (IllegalArgumentException e) {
+        		System.out.println("Unable to create the account with a negative balance: " + e.getMessage());
+        		System.out.println("Please enter a starting balance greater than $0.00.");
+        	}
+        }
 
-        checking.deposit(initialBalance);
 
         System.out.print("Finally, enter their Interest Rate (%): ");
         double intRate = scnr.nextDouble();

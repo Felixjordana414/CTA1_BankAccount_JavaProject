@@ -1,10 +1,10 @@
-package BankAccount;
+package bankaccount;
 
 public class CheckingAccount extends BankAccount {
 	
 	// Checking account attributes
-	protected double interestRate = 0.00;
-	protected final double overdraftFee = 30.00;
+	private double interestRate = 0.00;
+	private final double overdraftFee = 30.00;
 	
 	//Interest rate setter/getter methods
 	public void setInterestRate(double enteredInterestRate) {
@@ -38,7 +38,7 @@ public class CheckingAccount extends BankAccount {
 			System.out.printf("An overdraft fee of $%.2f has been assessed.%n", overdraftFee);
 		}
 		
-		System.out.printf("Current Balance: $%.2f%n", getBalance());
+		System.out.printf("Current Balance: $%sf%n", formatCurrency(getBalance()));
 	}
 	
 	// Display checking account
@@ -46,6 +46,6 @@ public class CheckingAccount extends BankAccount {
 		
 		accountSummary();
 		
-		System.out.printf("Interest Rate: %.4f%%%n", getInterestRate());
+		System.out.printf("Interest Rate: %.2f%%%n", getInterestRate());
 	}
 }
